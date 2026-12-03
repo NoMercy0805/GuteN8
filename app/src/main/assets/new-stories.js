@@ -126,5 +126,25 @@ window.guten8AuthoredStories = [
     "illustrationStatus": "pending-original-art",
     "originalTextVerified": true,
     "originalImageVerified": false
+  },
+  {
+    "id": "kruemel-und-die-verlorene-traumlaterne",
+    "title": "Krümel und die verlorene Traumlaterne",
+    "category": "Gute Nacht",
+    "emoji": "🏮",
+    "color": "#7d83c7",
+    "image": "art/kruemel-und-die-verlorene-traumlaterne.png",
+    "imageAtEnd": true,
+    "text": "An einem gemütlichen Nachmittag entdeckte Krümel etwas Merkwürdiges unter einem großen Farnblatt.\n\n„Bobby! Hoppel! Kommt schnell!“\n\nDie beiden Freunde eilten herbei.\n\nVor Krümel lag eine winzige Laterne. Sie war golden, hatte kleine blaue Sterne auf ihrem Dach und leuchtete nur ganz schwach.\n\n„Wem die wohl gehört?“, fragte Hoppel.\n\nBobby betrachtete sie vorsichtig. „Vielleicht ist sie aus dem Traumland heruntergefallen.“\n\n„Aus dem Traumland?“, staunte Krümel.\n\n„Natürlich“, lächelte Bobby. „Dort oben werden die schönsten Träume für die Kinder gesammelt.“\n\nDie drei beschlossen, die Laterne zurückzubringen.\n\nSie wanderten durch den Wald, vorbei an knorrigen Bäumen und einem kleinen Bach. Doch je weiter sie liefen, desto schwächer wurde das Licht.\n\n„Wir müssen uns beeilen“, sagte Hoppel besorgt.\n\nDa hörten sie ein leises Schluchzen.\n\nHinter einem Busch saß ein kleines Sternenkind. Es hatte silberne Flügel und funkelnde Augen.\n\n„Meine Traumlaterne!“, rief es erleichtert. „Ich habe sie schon überall gesucht! Ohne sie finden die schönen Träume nicht ihren Weg zu den Kindern.“\n\nKrümel hielt ihm die Laterne entgegen.\n\n„Wir haben sie gefunden. Aber sie leuchtet kaum noch.“\n\nDas Sternenkind nickte. „Sie braucht drei Dinge: Freundschaft, Mut und ein bisschen Liebe.“\n\n„Freundschaft haben wir!“, sagte Hoppel und nahm Bobby an der Pfote.\n\n„Mut auch!“, brummte Bobby stolz.\n\nKrümel kuschelte sich an das Sternenkind. „Und Liebe haben wir ganz besonders viel.“\n\nIn diesem Moment begann die Laterne zu strahlen. Erst ganz sanft, dann immer heller. Tausende kleine Lichtpunkte stiegen in den Himmel und verwandelten sich in funkelnde Traumsterne.\n\nDas Sternenkind lächelte glücklich.\n\n„Danke! Heute Nacht werden viele Kinder besonders schöne Träume haben.“\n\nAls die drei Freunde später nach Hause kamen, war es bereits dunkel.\n\nBobby deckte alle mit einer kuscheligen Decke zu. Hoppel gähnte und Krümel rollte sich in seinem kleinen Bettchen zusammen.\n\n„Glaubt ihr, dass wir heute Nacht auch einen schönen Traum bekommen?“, murmelte Hoppel.\n\n„Ganz bestimmt“, flüsterte Bobby.\n\nUnd hoch oben am Himmel leuchtete eine kleine goldene Laterne, die drei ganz besondere Freunde niemals vergessen würde.\n\nGute Nacht, Bobby. Gute Nacht, Hoppel. Gute Nacht, Krümel. ❤️"
+  },
+  {
+    "id": "bobby-und-das-geheimnis-des-mondscheinsees",
+    "title": "Bobby und das Geheimnis des Mondscheinsees",
+    "category": "Gute Nacht",
+    "emoji": "🌙",
+    "color": "#7188c6",
+    "image": "art/bobby-und-das-geheimnis-des-mondscheinsees.png",
+    "imageAtEnd": true,
+    "text": "Es war ein besonders stiller Abend im Wald. Die Sterne funkelten am Himmel und Bobby, Hoppel und Krümel saßen gemütlich vor ihrer kleinen Waldhütte.\n\n„Schaut mal!“, rief Hoppel plötzlich. „Der Mond ist heute besonders hell!“\n\nKrümel reckte sein kleines Näschen in die Luft. „Und warum glitzert es dort hinten zwischen den Bäumen?“\n\nBobby stand auf und schaute in die Richtung. Tatsächlich! Ein silberner Lichtschein tanzte zwischen den Bäumen.\n\n„Das müssen wir uns ansehen“, sagte Bobby neugierig.\n\nGemeinsam machten sie sich auf den Weg. Hoppel hüpfte voraus, Bobby stapfte gemütlich hinterher und Krümel lief dicht neben ihm.\n\nNach einer Weile kamen sie an einen wunderschönen See. Das Wasser war so ruhig, dass sich der ganze Sternenhimmel darin spiegelte.\n\n„Wow!“, flüsterte Hoppel.\n\nMitten auf dem See schwebte ein kleines silbernes Licht.\n\n„Das ist eine Mondblume“, erklärte Bobby, der einmal in einem alten Waldbuch davon gelesen hatte. „Sie öffnet ihre Blüten nur, wenn der Mond besonders hell scheint.“\n\nDoch die kleine Blume sah traurig aus. Ihre Blätter hingen herunter.\n\n„Vielleicht hat sie Durst?“, überlegte Krümel.\n\nBobby schöpfte vorsichtig etwas Wasser und ließ es an die Wurzeln der Blume gelangen. Hoppel sammelte ein paar glitzernde Tautropfen und Krümel summte ein leises Schlaflied.\n\nLangsam richtete sich die Blume auf. Ihre Blütenblätter öffneten sich und ein wunderschönes silbernes Licht erfüllte den ganzen See.\n\nPlötzlich tanzten kleine Lichtpunkte über das Wasser.\n\n„Sie bedankt sich bei uns!“, jubelte Hoppel leise.\n\nDie drei Freunde setzten sich ans Ufer und schauten dem Lichterspiel zu.\n\n„Manchmal“, sagte Bobby zufrieden, „braucht es nur ein bisschen Aufmerksamkeit, damit etwas wieder strahlen kann.“\n\nAls sie schließlich nach Hause gingen, waren ihre Augen schon ganz müde.\n\nUnd während draußen der Mond über den Baumwipfeln wachte, kuschelten sich Bobby, Hoppel und Krümel in ihre Betten.\n\nDer Mondscheinsee glitzerte noch lange in der Ferne.\n\nGute Nacht, ihr drei kleinen Sternenfreunde. ❤️"
   }
 ];
