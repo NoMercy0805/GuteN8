@@ -393,6 +393,8 @@ jobs:
           assert not missing, f'JavaScript refers to missing HTML IDs: {missing}'
           print(f'All reader/navigation smoke checks passed; {len(references)} DOM IDs verified')
           PY
+      - name: Test reading settings and backup
+        run: python3 tests/reading-ui.py
       - name: Install Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -448,7 +450,8 @@ jobs:
             echo "Release v$VERSION already exists."
             exit 1
           fi
-          gh release create "v$VERSION" guten8-latest.apk --title "GuteN8 v$VERSION" --notes "$(printf 'Version %s\nAndroid-versionCode: %s\nChannel: verified stable signed release\n\nGuteN8 – Gutenachtgeschichten mit Bobby, Hoppel und Krümel.' "$VERSION" "$GITHUB_RUN_NUMBER")" --latest
+          gh release create "v$VERSION" guten8-latest.apk --title "GuteN8 v$VERSION" --notes "$(printf 'Version %s\nAndroid-versionCode: %s\nChannel: verified stable signed release\n\nGuteN8 – Lesefortschritt, Sepia, Lesestatistik, Datensicherung und neue Vorleseansicht.' "$VERSION" "$GITHUB_RUN_NUMBER")" --latest
+          gh release view "v$VERSION" --json assets --jq '.assets[].name' | grep -Fx guten8-latest.apk
       - uses: actions/upload-artifact@v4
         with:
           name: GuteN8-APK

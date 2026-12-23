@@ -1,0 +1,65 @@
+/* Licht über dem vorhandenen Titelbild */
+#home .hero-scene .glow,#home .hero-scene .sparks{position:absolute;pointer-events:none;z-index:5}
+#home .glow{inset:51% 17% 1%;background:radial-gradient(ellipse,#ffe7995e,transparent 65%);animation:breathe 5s ease-in-out infinite alternate}
+#home .sparks{left:15%;top:26%;color:#fff4ba;font-size:17px;text-shadow:0 0 8px #fc3,55vw 8vh 3px #ffd26b,9vw 35vh 5px #ffeeba;animation:twinkle 3s ease-in-out infinite alternate}
+#home .sparks::after{content:"✧";position:absolute;top:-7vh;left:62vw;font-size:22px;animation:twinkle 2.4s ease-in-out infinite alternate-reverse}
+@keyframes breathe{from{opacity:.23}to{opacity:.9}}
+@keyframes twinkle{from{opacity:.3}to{opacity:1}}
+body #home .hero .surprise-story{display:block!important;position:relative!important;inset:auto!important;flex:0 0 42px!important;z-index:5;min-height:42px;width:calc(100% - 44px)!important;max-width:410px;border-radius:22px!important;background:linear-gradient(#fff0b5,#f9c465)!important;border:1px solid #fff4c4!important;box-shadow:0 3px 7px #07193770;color:#483012!important;font:750 15px system-ui!important;margin:0 auto 10px!important;padding:0 4px!important;transform:none!important}
+#home .recent-panel.has-recent{padding:7px 25px 12px 78px!important}
+#home #recentArt{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:59px;height:53px;object-fit:cover;border-radius:13px}
+#home .has-recent .recent-heading{font-size:14px!important;gap:4px!important}
+#home .has-recent .recent-heading svg{display:none!important}
+#home .has-recent .recent-progress-track{display:block!important;position:absolute;bottom:7px;left:78px;right:28px;width:auto!important;margin:0!important;height:4px;border-radius:8px;overflow:hidden;background:#e6ded2}
+#home #recentProgressFill,.story-progress i{height:100%;display:block;background:linear-gradient(90deg,#c9891e,#ffd363);border-radius:8px}
+:is(#library,#favorites) .cards .story-wrap{min-width:0;align-self:stretch}
+:is(#library,#favorites) .cards .story-wrap button.story{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;height:100%!important;padding-bottom:10px!important;overflow:hidden!important;background:#fff9ed!important}
+:is(#library,#favorites) .cards .story-wrap button.story .cover{width:100%!important;flex:none!important;aspect-ratio:3/2!important;height:auto!important;overflow:hidden!important;position:relative!important;border-radius:16px!important;margin:0!important}
+:is(#library,#favorites) .cards .story-wrap button.story .cover img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+:is(#library,#favorites) .cards .story-wrap button.story b{flex:1 0 auto!important;min-height:4.4em!important;padding:9px 7px 5px!important;line-height:1.2!important;font-size:clamp(14px,3.8vw,18px)!important;color:#192f54!important;overflow-wrap:anywhere;white-space:normal!important;text-align:center}
+:is(#library,#favorites) .cards .story-wrap .story .story-duration{display:block!important;color:#59566a!important;text-align:center;font:600 clamp(11px,3vw,13px)/1.4 system-ui!important;padding:0 2px!important;margin:0!important}
+:is(#library,#favorites) .cards .story-wrap .story .original-label{display:none!important}
+:is(#library,#favorites) .cards .story-wrap .story .story-progress{display:block!important;visibility:hidden;width:80%!important;height:4px!important;flex:none!important;padding:0!important;margin:6px auto 0!important;background:#e5dccc;border-radius:10px}
+:is(#library,#favorites) .cards .story-wrap.in-progress .story .story-progress{visibility:visible}
+:is(#library,#favorites) .cards .story-wrap.is-read .read-badge{background:#ffdf82!important;color:#482e04!important;border-color:#fff1b2!important;padding:5px!important;left:6px!important;top:6px!important;font-size:10px!important}
+:is(#library,#favorites) .cards .story-wrap.is-read .read-badge span{color:#482e04!important}
+#library #chips{display:flex!important;overflow-x:auto!important;flex-wrap:nowrap!important}
+#library #chips button{flex:none!important}
+#reader.active{animation:arrival .28s ease-out}
+@keyframes arrival{from{opacity:.55}to{opacity:1}}
+#reader.active .reader-header{position:sticky!important;top:0!important;z-index:60!important;transition:opacity .2s,transform .23s}
+#reader.quiet.active .reader-header{opacity:0!important;transform:translateY(-105%)!important;pointer-events:none}
+#reader.active #readerText{line-height:var(--reading-space,1.7)!important}
+body.warm-paper #reader #readingPaper,body.warm-paper #sample{background:#f2e0bd!important;border-color:#dfbf89!important}
+body.warm-paper #reader #readingPaper :is(#readerText,#readerTitle),body.warm-paper #sample{color:#4b301b!important;text-shadow:none!important}
+#reader .goodnight{background:linear-gradient(150deg,#1c376d,#151e46);color:#fff1d2;margin:16px auto;width:calc(100% - 32px);max-width:620px;border:1px solid #f6d5829c;border-radius:22px;text-align:center;padding:12px 10px 20px;box-shadow:0 6px 16px #0e23433d}
+.goodnight img{display:block;margin:auto;width:88%;height:125px;object-fit:contain}
+.goodnight strong{display:block;font:700 22px/1.3 Georgia,serif;color:#ffdd85;margin:8px 0}
+.goodnight span{font:15px/1.5 system-ui;color:#fff4df}
+#settings .moon-settings{width:calc(100% - 28px);max-width:510px;margin:auto;padding-bottom:106px;box-sizing:border-box}
+#settings .moon-settings h2{color:#ffe7a4!important;font:700 18px/1.4 Georgia,serif!important;letter-spacing:0!important;margin:18px 5px 8px;text-align:left;text-shadow:0 2px 6px #041e4c}
+.moon-box,#moonDialog{background:linear-gradient(150deg,#fffdf7,#fff1d9);color:#1e3558;border-radius:20px;box-shadow:0 6px 18px #091c4b4d;padding:5px 16px 10px;text-align:left}
+.moon-box label,.moon-info,.moon-box button{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font:650 15px/1.4 system-ui;color:#1e3558;border:0;border-bottom:1px solid #e8d9bf;background:none;padding:13px 0;width:100%;text-align:left}
+.moon-box input[type=range]{width:100%;height:26px;margin:0;accent-color:#305ab0}
+.moon-box output,.moon-info b{color:#2c539e;font-weight:750}
+.moon-box p{font:14px/1.5 system-ui;color:#4d5972;margin:10px 0}
+.moon-box #sample{font:var(--fontSize,19px)/var(--reading-space,1.7) Georgia,serif;color:#3d2c1c;padding:14px;background:#fffbf3;border-radius:12px;filter:brightness(var(--readBrightness,1))}
+.paper-choice,.moon-buttons{display:flex;gap:8px;margin:12px 0}
+.paper-choice button,.moon-buttons button{flex:1;justify-content:center;text-align:center;padding:12px 4px;border-radius:14px;border:1px solid #c7d4ee;background:#ecf2ff;color:#203e76;font-weight:700}
+.paper-choice button[aria-pressed=true],#okMoon{background:#254f9c;color:white;border-color:#254f9c}
+#moonDialog{width:min(420px,91vw);padding:20px;border:2px solid #f5d894;max-height:85dvh;overflow:auto}
+#moonDialog::backdrop{background:#071533b5}
+#moonDialog h2{font:700 23px/1.3 Georgia,serif;color:#1f3763;margin:0 0 14px}
+#moonBody p{font:15px/1.47 system-ui;margin:11px 0}
+#moonBody p:before{content:"✦";color:#925817;margin-right:8px}
+@media(max-width:350px){:is(#library,#favorites) .cards .story-wrap.is-read .read-badge{font-size:0!important;gap:0!important}:is(#library,#favorites) .cards .story-wrap.is-read .read-badge span{font-size:14px!important}}
+@media(prefers-reduced-motion:reduce){#home .glow,#home .sparks,#home .sparks::after,#reader.active{animation:none!important}#reader .reader-header{transition:none!important}}
+
+:is(#library,#favorites) .cards .story-wrap.is-read button.story{border-color:#f5d477!important}
+#settings .moon-settings button:active{opacity:.72}
+#settings .moon-settings button:focus-visible{outline:3px solid #639ced}
+#settings #fileStatus:empty{display:none}
+#reader.active .reader-header:focus-within{pointer-events:auto}
+#reader .goodnight img{filter:brightness(var(--readBrightness,1))}
+#home .recent-panel.has-recent #recent{margin-top:3px!important}
+#home .recent-panel.has-recent .recent-heading{margin:0!important}

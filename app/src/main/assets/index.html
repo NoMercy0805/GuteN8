@@ -663,12 +663,13 @@ body{padding-bottom:env(safe-area-inset-bottom,0px)}
 #reader #readerFloatingProgressFill{height:100%;width:0;background:rgba(255,236,174,.88);border-radius:5px;transition:width .15s linear}
 #reader #readerFloatingProgressText{min-width:31px;text-align:right}
 @media(prefers-reduced-motion:reduce){#reader #readerFloatingProgressFill{transition:none}}
-</style><link rel="stylesheet" href="storybook-theme.css"><link rel="stylesheet" href="home-focus.css"><link rel="stylesheet" href="library-focus.css"><link rel="stylesheet" href="reader-focus.css"><link rel="stylesheet" href="ui-polish.css"></head><body class="home-screen-active">
-<section id="home" class="screen active"><div class="hero"><div class="hero-scene"><img class="hero-reference" src="art/reference-home.svg" alt="Bobby der Bär, Hoppel der Hase und Krümel das Meerschweinchen lachen gemeinsam über einem magischen Buch im leuchtenden Märchenwald; darüber das Holzschild mit dem Namen der Geschichten"/></div><button class="primary" onclick="show('library')" aria-label="Geschichten entdecken"><span class="home-cta-book" aria-hidden="true"><svg viewBox="0 0 58 48" width="49" height="41" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M29 9C21 3 12 3 4 6v31c9-3 17-2 25 4 8-6 16-7 25-4V6c-8-3-17-3-25 3Z"/><path d="M29 9v32"/></svg></span><span class="home-cta-text">Geschichten<br>entdecken</span><span class="home-cta-chevron" aria-hidden="true">›</span></button><button class="surprise-story" onclick="surpriseStory()">✨ Überrasch mich mit einer Geschichte</button></div><button class="panel recent-panel home-action" onclick="resume()"><span class="recent-heading"><svg aria-hidden="true" viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Z"/><path d="M12 6v14"/><path d="m17 1 1 2.5L20.5 4.5 18 5.5 17 8l-1-2.5-2.5-1L16 3.5Z" fill="currentColor" stroke="none"/><path d="m6 1 .7 1.4L8 3l-1.3.6L6 5l-.7-1.4L4 3l1.3-.6Z" fill="currentColor" stroke="none"/></svg><strong>Zuletzt gelesen</strong></span><div class="small" id="recent">Noch keine Geschichte gelesen</div><div class="recent-progress-track" aria-hidden="true"><div id="recentProgressFill"></div></div></button></section>
+</style><link rel="stylesheet" href="storybook-theme.css"><link rel="stylesheet" href="home-focus.css"><link rel="stylesheet" href="library-focus.css"><link rel="stylesheet" href="reader-focus.css"><link rel="stylesheet" href="ui-polish.css"><link rel="stylesheet" href="moon.css"></head><body class="home-screen-active">
+<section id="home" class="screen active"><div class="hero"><div class="hero-scene"><span class="glow" aria-hidden="true"></span><span class="sparks" aria-hidden="true">✦</span><img class="hero-reference" src="art/reference-home.svg" alt="Bobby der Bär, Hoppel der Hase und Krümel das Meerschweinchen lachen gemeinsam über einem magischen Buch im leuchtenden Märchenwald; darüber das Holzschild mit dem Namen der Geschichten"/></div><button class="primary" onclick="show('library')" aria-label="Geschichten entdecken"><span class="home-cta-book" aria-hidden="true"><svg viewBox="0 0 58 48" width="49" height="41" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M29 9C21 3 12 3 4 6v31c9-3 17-2 25 4 8-6 16-7 25-4V6c-8-3-17-3-25 3Z"/><path d="M29 9v32"/></svg></span><span class="home-cta-text">Geschichten<br>entdecken</span><span class="home-cta-chevron" aria-hidden="true">›</span></button><button class="surprise-story" onclick="surpriseStory()">✦ &nbsp; Überrasch mich &nbsp; ✦</button></div><button class="panel recent-panel home-action" onclick="resume()"><img id="recentArt" hidden alt=""><span class="recent-heading"><svg aria-hidden="true" viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Z"/><path d="M12 6v14"/><path d="m17 1 1 2.5L20.5 4.5 18 5.5 17 8l-1-2.5-2.5-1L16 3.5Z" fill="currentColor" stroke="none"/><path d="m6 1 .7 1.4L8 3l-1.3.6L6 5l-.7-1.4L4 3l1.3-.6Z" fill="currentColor" stroke="none"/></svg><strong>Zuletzt gelesen</strong></span><div class="small" id="recent">Noch keine Geschichte gelesen</div><div class="recent-progress-track" aria-hidden="true"><div id="recentProgressFill"></div></div></button></section>
 <section id="library" class="screen"><header class="library-header"><h1><svg class="library-title-icon" aria-hidden="true" viewBox="0 0 52 48" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><path d="M26 11C18 5 9 5 3 8v31c8-3 16-2 23 4 7-6 15-7 23-4V8c-7-3-15-3-23 3Z"/><path d="M26 11v32"/></svg><span>Bibliothek</span></h1><button class="round library-search-trigger" aria-label="Suche und Filter öffnen" aria-expanded="false" aria-controls="librarySearchOptions" onclick="toggleLibrarySearch()" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="27" height="27" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button></header><div id="librarySearchOptions" class="library-search-options" hidden><p class="library-intro">Entdecke Abenteuer für jede Jahreszeit, Halloween, Advent, Weihnachten und mehr.</p><input class="search" id="search" type="search" placeholder="Geschichte suchen..." aria-label="Geschichte suchen" oninput="scheduleLibrarySearch()"><div class="library-tools"><label class="sort-option">Sortieren <select id="librarySort" onchange="visibleStories=40;renderLibrary()"><option value="recommended">Empfohlen</option><option value="az">Titel A–Z</option><option value="short">Kurze Geschichten</option><option value="long">Lange Geschichten</option></select></label></div></div><div class="chips" id="chips" role="group" aria-label="Bibliotheksansicht">
  <button type="button" class="selected" aria-pressed="true" data-category="Alle">Alle</button>
  <button type="button" aria-pressed="false" data-category="Gelesen">Gelesen</button>
  <button type="button" aria-pressed="false" data-category="Ungelesen">Ungelesen</button>
+ <button type="button" aria-pressed="false" data-category="Angefangen">Angefangen</button>
  <button type="button" class="advent-chip" aria-pressed="false" data-category="Adventskalender">Adventskalender</button>
 </div>
 <section id="adventCalendar" aria-labelledby="adventHeading" hidden>
@@ -683,9 +684,27 @@ body{padding-bottom:env(safe-area-inset-bottom,0px)}
   <div class="advent-doors" id="adventDoors"></div>
  </details>
 </section><p id="libraryCount" class="small" role="status" aria-live="polite" aria-atomic="true" style="padding:0 18px"></p><div class="library-progress" role="progressbar" aria-label="Gelesene Geschichten" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="libraryProgressTrack"><div class="library-progress-track"><div id="libraryProgressFill"></div></div><span id="libraryProgressText">0 von 0 Geschichten gelesen</span></div><div class="cards" id="cards"></div><button id="loadMore" class="load-more" hidden onclick="loadMoreStories()">Weitere Geschichten anzeigen</button></section>
-<section id="reader" class="screen"><header class="reader-header"><button class="round" aria-label="Zur Geschichtenübersicht" onclick="show(readerReturnList)">‹</button><div class="reader-heading" id="readerHeading">Geschichte</div><div class="toolbar"><button id="readerFavorite" aria-label="Zu Favoriten hinzufügen" onclick="favorite()">♡</button><button aria-label="Schriftgröße ändern" onclick="changeFont()">Aa</button></div></header><article class="paper" id="readingPaper"><div id="readerArt" class="illustration" role="button" tabindex="0" aria-label="Geschichtenillustration vergrößern" title="Bild antippen zum Vergrößern" onclick="openStoryImage()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStoryImage()}"></div><h2 id="readerTitle"></h2><p id="readerText"></p></article><div class="controls"><button id="prevPage" class="round" aria-label="Vorherige Seite" onclick="pageMove(-1)">‹</button><div class="page-indicator"><span id="pageNum"></span><span id="remainingTime" class="remaining-time"></span><div class="reader-progress-track" role="progressbar" aria-label="Lesefortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="readerProgressTrack"><div id="readerProgressFill"></div></div><div id="pageDots" class="page-dots"></div></div><button id="nextPage" class="round" aria-label="Nächste Seite" onclick="pageMove(1)">›</button></div><p class="reader-swipe-tip">↓ Zum Lesen nach unten scrollen ↓</p><p id="readerNotice" class="reader-notice" role="status" aria-live="polite"></p><button id="finishStory" class="finish-story" hidden onclick="finishReading()">✓ Geschichte als gelesen markieren</button><div class="reader-floating-progress" aria-label="Aktueller Lesefortschritt" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="readerFloatingProgress"><div class="reader-floating-progress-track"><div id="readerFloatingProgressFill"></div></div><span id="readerFloatingProgressText">0 %</span></div></section>
+<section id="reader" class="screen"><header class="reader-header"><button class="round" aria-label="Zur Geschichtenübersicht" onclick="show(readerReturnList)">‹</button><div class="reader-heading" id="readerHeading">Geschichte</div><div class="toolbar"><button id="readerFavorite" aria-label="Zu Favoriten hinzufügen" onclick="favorite()">♡</button><button aria-label="Schriftgröße ändern" onclick="changeFont()">Aa</button></div></header><article class="paper" id="readingPaper"><div id="readerArt" class="illustration" role="button" tabindex="0" aria-label="Geschichtenillustration vergrößern" title="Bild antippen zum Vergrößern" onclick="openStoryImage()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStoryImage()}"></div><h2 id="readerTitle"></h2><p id="readerText"></p></article><div class="goodnight"><img src="art/sleeping-friends.svg" loading="lazy" alt="Bobby, Hoppel und Krümel"><strong>Schlaf schön und träum süß!</strong><span>Bis morgen, deine Freunde<br>Bobby, Hoppel und Krümel</span></div><div class="controls"><button id="prevPage" class="round" aria-label="Vorherige Seite" onclick="pageMove(-1)">‹</button><div class="page-indicator"><span id="pageNum"></span><span id="remainingTime" class="remaining-time"></span><div class="reader-progress-track" role="progressbar" aria-label="Lesefortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="readerProgressTrack"><div id="readerProgressFill"></div></div><div id="pageDots" class="page-dots"></div></div><button id="nextPage" class="round" aria-label="Nächste Seite" onclick="pageMove(1)">›</button></div><p class="reader-swipe-tip">↓ Zum Lesen nach unten scrollen ↓</p><p id="readerNotice" class="reader-notice" role="status" aria-live="polite"></p><button id="finishStory" class="finish-story" hidden onclick="finishReading()">✓ Geschichte als gelesen markieren</button><div class="reader-floating-progress" aria-label="Aktueller Lesefortschritt" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="readerFloatingProgress"><div class="reader-floating-progress-track"><div id="readerFloatingProgressFill"></div></div><span id="readerFloatingProgressText">0 %</span></div></section>
 <section id="favorites" class="screen"><header class="section-heading"><h1><svg class="section-title-icon section-title-icon-heart" viewBox="0 0 44 44" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 37 5.5 21.5a10 10 0 0 1 14-14L21 9l1.5-1.5a10 10 0 0 1 14 14Z"/></svg><span>Favoriten</span></h1></header><div class="collection-shell"><div class="collection-characters"><img src="art/bedtime-friends.svg" alt="Bobby, Hoppel und Krümel im Sternenwald"></div><div class="cards" id="favoriteCards"></div></div></section>
-<section id="settings" class="screen"><header class="section-heading"><h1><svg class="section-title-icon" viewBox="0 0 24 24" width="37" height="37" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 2.9h3.4l.5 2.2a7.5 7.5 0 0 1 1.7 1l2.2-.7 1.7 3-1.7 1.5a8 8 0 0 1 0 2l1.7 1.5-1.7 3-2.2-.7a7.5 7.5 0 0 1-1.7 1l-.5 2.2h-3.4l-.5-2.2a7.5 7.5 0 0 1-1.7-1l-2.2.7-1.7-3 1.7-1.5a8 8 0 0 1 0-2L4.2 8.4l1.7-3 2.2.7a7.5 7.5 0 0 1 1.7-1Z"/><circle cx="12" cy="11" r="3"/></svg><span>Einstellungen</span></h1></header><div class="panel night settings-simple"><h2>Leseeinstellungen</h2><div class="setting">☀️ Helligkeit <input id="brightness" type="range" min="45" max="100" value="100" oninput="setBrightness(this.value)"></div><div class="setting">Aa Schriftgröße <input id="fontSlider" type="range" min="16" max="30" value="19" oninput="setFont(this.value)"></div><div class="setting">App-Version <span id="version">1.0.0</span></div></div></section>
+<section id="settings" class="screen"><header class="section-heading"><h1><svg class="section-title-icon" viewBox="0 0 24 24" width="37" height="37" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 2.9h3.4l.5 2.2a7.5 7.5 0 0 1 1.7 1l2.2-.7 1.7 3-1.7 1.5a8 8 0 0 1 0 2l1.7 1.5-1.7 3-2.2-.7a7.5 7.5 0 0 1-1.7 1l-.5 2.2h-3.4l-.5-2.2a7.5 7.5 0 0 1-1.7-1l-2.2.7-1.7-3 1.7-1.5a8 8 0 0 1 0-2L4.2 8.4l1.7-3 2.2.7a7.5 7.5 0 0 1 1.7-1Z"/><circle cx="12" cy="11" r="3"/></svg><span>Einstellungen</span></h1></header><div class="moon-settings">
+<h2>Vorlesen</h2>
+<div class="moon-box">
+<label><span>☀︎ Helligkeit</span><output id="lightValue"></output><input id="brightness" type="range" min="45" max="100" oninput="setBrightness(this.value)"></label>
+<label><span>Aa Schriftgröße</span><output id="sizeValue"></output><input id="fontSlider" type="range" min="16" max="30" oninput="setFont(this.value)"></label>
+<label><span>↕ Zeilenabstand</span><output id="spaceValue"></output><input type="range" id="spacing" min="1.3" max="2.2" step="0.1"></label>
+<div class="paper-choice" role="group" aria-label="Papierfarbe"><button id="classic">Klassisch</button><button id="sepia">Sepia</button></div>
+<p class="sample" id="sample">Leise funkelten die Sterne über dem Wald. Bobby schlug sein Buch auf.</p>
+</div>
+<h2>Deine Lesestatistik</h2>
+<div class="moon-box" id="stats"></div>
+<h2>Datensicherung</h2>
+<div class="moon-box"><button id="saveBook">↓ Sicherung erstellen</button><button id="restoreBook">↑ Sicherung laden</button>
+<p>Enthält Favoriten, Lesestände und Leseeinstellungen. Die Geschichten bleiben in der App.</p><p id="fileStatus" role="status"></p></div>
+<h2>Über GuteN8</h2>
+<div class="moon-box"><button id="history">✦ Update-Historie <span>›</span></button><div class="moon-info">App-Version <span id="version">1.0.0</span></div></div>
+</div>
+</section>
+<dialog id="moonDialog" aria-labelledby="moonHeading"><h2 id="moonHeading"></h2><div id="moonBody"></div><div class="moon-buttons"><button id="cancelMoon" hidden>Abbrechen</button><button id="okMoon">Verstanden</button></div></dialog>
 <nav class="nav" aria-label="Hauptnavigation"><button type="button" aria-label="Bibliothek" onclick="show('home')"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></svg></span><span class="nav-label">Bibliothek</span></button><button type="button" aria-label="Favoriten" onclick="show('favorites')"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="nav-label">Favoriten</span></button><button type="button" aria-label="Einstellungen" onclick="show('settings')"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M10.2 2h3.6l.6 2.3 2 1 2.2-.9 2.5 2.5-.9 2.2 1 2 .8.9-.8 1.1-1 2 .9 2.2-2.5 2.5-2.2-.9-2 1-.6 2.3h-3.6l-.6-2.3-2-1-2.2.9-2.5-2.5.9-2.2-1-2L2 12l.8-1.1 1-2-.9-2.2 2.5-2.5 2.2.9 2-1z"/></svg></span><span class="nav-label">Einstellungen</span></button></nav>
 <script src="extra-stories.js"></script>
 <script src="new-stories.js"></script>
@@ -701,6 +720,8 @@ favorites=Array.isArray(favorites)?favorites.filter(id=>typeof id==='string'):[]
 const storyListScroll={library:0,favorites:0};
 let readerReturnList='library';
 function show(id){
+ quietReader(false);
+ if(id==='settings')showStats();
  touchStart=null;
  const from=document.querySelector('.screen.active')?.id;
  if((from==='library'||from==='favorites')&&from!==id){
@@ -729,7 +750,10 @@ function show(id){
   }));
  }else window.scrollTo(0,0);
 }
-window.guten8Back=()=>{const active=document.querySelector('.screen.active');if(!active||active.id==='home')return false;if(active.id==='reader'){show(readerReturnList);return true}show('home');return true};
+window.guten8Back=()=>{
+ if($('moonDialog').open){$('moonDialog').close();return true}
+ if(!$('storyImageOverlay').hidden){closeStoryImage();return true}
+ const active=document.querySelector('.screen.active');if(!active||active.id==='home')return false;if(active.id==='reader'){show(readerReturnList);return true}show('home');return true};
 function surpriseStory(){if(!libraryStories.length){show('library');return}const month=new Date().getMonth();const seasonal=['Winter','Winter','Frühling','Frühling','Frühling','Sommer','Sommer','Sommer','Herbst','Halloween','Advent','Weihnachten'][month];const candidates=libraryStories.filter(s=>!completed.includes(s.id));const pool=candidates.length?candidates:libraryStories;const themed=pool.filter(s=>s.category===seasonal);const originals=pool.filter(s=>s.artTheme===undefined);const choices=themed.length&&Math.random()<.65?themed:originals.length&&Math.random()<.6?originals:pool;openStory(choices[Math.floor(Math.random()*choices.length)].id)}
 const storySearchCache=new Map();
 function searchableStory(s){if(!storySearchCache.has(s.id))storySearchCache.set(s.id,(s.title+' '+s.category+' '+s.text).toLocaleLowerCase('de'));return storySearchCache.get(s.id)}
@@ -747,7 +771,7 @@ document.addEventListener('error',function(e){
 },true);
 
 function shortStoryTitle(title){return title.replace(/^(?:Bobby,\s*Hoppel\s*und\s*Krümel|Hoppel\s*und\s*Krümel)\s*[–—-]\s*/i,'')}
-function cardsInto(el,list){el.innerHTML=list.map(s=>'<div class="story-wrap '+(completed.includes(s.id)?'is-read':'')+'"><button class="story" onclick="openStory(\''+s.id+'\')"><div class="cover" style="--cover:'+s.color+'">'+(s.artTheme===undefined?'<img src="'+storyImage(s)+'" data-story-id="'+s.id+'" alt="" loading="lazy">':'<span class="generated-cover-symbol" aria-hidden="true">🌙</span>')+'</div>'+(completed.includes(s.id)?'<span class="read-badge" aria-label="Bereits gelesen"><span aria-hidden="true">✓</span> Gelesen</span>':'')+'<b>'+shortStoryTitle(s.title)+'</b>'+(s.artTheme===undefined?'<span class="original-label">✦ Originalgeschichte</span>':'')+'<span class="story-duration">☾ ca. '+readingMinutes(s)+' Min. Lesezeit</span><span class="story-progress">'+(completed.includes(s.id)?'✓ Fertig gelesen':Object.prototype.hasOwnProperty.call(progress,s.id)?'Weiterlesen · '+(Number.isFinite(Number(readPercent[s.id]))?Math.round(Number(readPercent[s.id])):Math.round((progress[s.id]+1)/chunks(s).length*100))+' %':'Noch nicht gelesen')+'</span></button><button type="button" aria-pressed="'+favorites.includes(s.id)+'" class="card-heart '+(favorites.includes(s.id)?'is-favorite':'')+'" aria-label="'+(favorites.includes(s.id)?'Aus Favoriten entfernen':'Zu Favoriten hinzufügen')+'" onclick="toggleFavorite(\''+s.id+'\')">'+'<svg class="favorite-heart-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg>'+'</button></div>').join('')||'<div class="empty-state"><span>🌙</span><strong>Noch keine Geschichten hier</strong><p>Entdecke eine Geschichte und speichere sie mit dem Herz als Favorit.</p><button onclick="show(\'library\')">Zur Bibliothek</button></div>'}
+function cardsInto(el,list){el.innerHTML=list.map(s=>'<div class="story-wrap '+(completed.includes(s.id)?'is-read':'')+(startedStory(s)?' in-progress':'')+'" data-key="'+s.id+'"><button class="story" onclick="openStory(\''+s.id+'\')"><div class="cover" style="--cover:'+s.color+'">'+(s.artTheme===undefined?'<img src="'+storyImage(s)+'" data-story-id="'+s.id+'" alt="" loading="lazy">':'<span class="generated-cover-symbol" aria-hidden="true">🌙</span>')+'</div>'+(completed.includes(s.id)?'<span class="read-badge" aria-label="Bereits gelesen"><span aria-hidden="true">✓</span> Gelesen</span>':'')+'<b>'+shortStoryTitle(s.title)+'</b>'+(s.artTheme===undefined?'<span class="original-label">✦ Originalgeschichte</span>':'')+'<span class="story-duration">☾ ca. '+readingMinutes(s)+' Min. Lesezeit</span><span class="story-progress" aria-label="'+Math.round(percentFor(s))+' Prozent gelesen"><i style="width:'+percentFor(s)+'%"></i></span></button><button type="button" aria-pressed="'+favorites.includes(s.id)+'" class="card-heart '+(favorites.includes(s.id)?'is-favorite':'')+'" aria-label="'+(favorites.includes(s.id)?'Aus Favoriten entfernen':'Zu Favoriten hinzufügen')+'" onclick="toggleFavorite(\''+s.id+'\')">'+'<svg class="favorite-heart-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg>'+'</button></div>').join('')||'<div class="empty-state"><span>🌙</span><strong>Noch keine Geschichten hier</strong><p>Entdecke eine Geschichte und speichere sie mit dem Herz als Favorit.</p><button onclick="show(\'library\')">Zur Bibliothek</button></div>'}
 function storySortScore(s){return (s.artTheme===undefined?100:0)+(completed.includes(s.id)?-5:0)}
 function sortLibraryStories(list){return list.sort((a,b)=>storySortScore(b)-storySortScore(a)||a.title.localeCompare(b.title,'de'))}
 function toggleLibrarySearch(force){const panel=$('librarySearchOptions'),btn=document.querySelector('#library .library-search-trigger');const open=typeof force==='boolean'?force:panel.hidden;panel.hidden=!open;btn.setAttribute('aria-expanded',String(open));if(open)$('search').focus()}
@@ -804,7 +828,7 @@ function renderLibrary(){
   return;
  }
  const q=$('search').value.trim().toLocaleLowerCase('de');
- let matches=libraryStories.filter(s=>(category==='Alle'||(category==='Gelesen'&&completed.includes(s.id))||(category==='Ungelesen'&&!completed.includes(s.id)))&&searchableStory(s).includes(q));orderLibrary(matches);$('libraryCount').textContent=matches.length+' Geschichten';let done=libraryStories.filter(s=>completed.includes(s.id)).length;const libraryPercent=libraryStories.length?Math.round(done/libraryStories.length*100):0;$('libraryProgressFill').style.width=libraryPercent+'%';$('libraryProgressTrack').setAttribute('aria-valuenow',libraryPercent);$('libraryProgressTrack').setAttribute('aria-valuetext',done+' von '+libraryStories.length+' Geschichten gelesen');$('libraryProgressText').textContent=done+' von '+libraryStories.length+' Geschichten gelesen';libraryMatches=matches;cardsInto($('cards'),matches.slice(0,visibleStories));$('loadMore').hidden=visibleStories>=matches.length;$('loadMore').textContent='Weitere Geschichten anzeigen ('+Math.max(0,matches.length-visibleStories)+')';if(!matches.length){$('cards').innerHTML='<div class="empty-state"><span>🔎</span><strong>Keine passende Geschichte gefunden</strong><p>Versuche einen anderen Suchbegriff oder zeige wieder alle Geschichten an.</p><button onclick="resetLibraryFilters()">Alle Geschichten anzeigen</button></div>'}}
+ let matches=libraryStories.filter(s=>(category==='Alle'||(category==='Angefangen'&&startedStory(s))||(category==='Gelesen'&&completed.includes(s.id))||(category==='Ungelesen'&&!completed.includes(s.id)))&&searchableStory(s).includes(q));orderLibrary(matches);$('libraryCount').textContent=matches.length+' Geschichten';let done=libraryStories.filter(s=>completed.includes(s.id)).length;const libraryPercent=libraryStories.length?Math.round(done/libraryStories.length*100):0;$('libraryProgressFill').style.width=libraryPercent+'%';$('libraryProgressTrack').setAttribute('aria-valuenow',libraryPercent);$('libraryProgressTrack').setAttribute('aria-valuetext',done+' von '+libraryStories.length+' Geschichten gelesen');$('libraryProgressText').textContent=done+' von '+libraryStories.length+' Geschichten gelesen';libraryMatches=matches;cardsInto($('cards'),matches.slice(0,visibleStories));$('loadMore').hidden=visibleStories>=matches.length;$('loadMore').textContent='Weitere Geschichten anzeigen ('+Math.max(0,matches.length-visibleStories)+')';if(!matches.length){$('cards').innerHTML='<div class="empty-state"><span>🔎</span><strong>Keine passende Geschichte gefunden</strong><p>Versuche einen anderen Suchbegriff oder zeige wieder alle Geschichten an.</p><button onclick="resetLibraryFilters()">Alle Geschichten anzeigen</button></div>'}}
 function resetLibraryFilters(){clearTimeout(searchDelay);category='Alle';visibleStories=40;$('search').value='';$('librarySort').value='recommended';renderLibrary()}
 function renderFavorites(){const list=sortLibraryStories(libraryStories.filter(s=>favorites.includes(s.id)));cardsInto($('favoriteCards'),list);$('favorites').classList.toggle('has-stories',list.length>0);if(!list.length)$('favoriteCards').innerHTML='<div class="empty-state"><span>♡</span><strong>Noch keine Favoriten</strong><p>Tippe bei einer Geschichte auf das Herz, um sie hier wiederzufinden.</p><button onclick="show(\'library\')">Geschichten entdecken</button></div>'}
 
@@ -873,8 +897,7 @@ function updateReaderScrollProgress(){
  $('readerFloatingProgressText').textContent=pct+' %';
  $('readerFloatingProgress').setAttribute('aria-valuenow',pct);
  $('remainingTime').textContent=pct>=99?'Ende der Geschichte':'Noch ca. '+Math.max(1,Math.ceil(readingMinutes(current)*(1-fraction)))+' Min.';
- progress[current.id]=page;
- put('progress',progress);
+ if(progress[current.id]!==page){progress[current.id]=page;put('progress',progress)}
  if(readPercent[current.id]!==pct){readPercent[current.id]=pct;put('readPercent',readPercent)}
  if(!adventDay(current)){
   $('recent').textContent=current.title+' · '+pct+' % gelesen';
@@ -890,20 +913,157 @@ function refreshReaderScroll(){
 function jumpPage(index){if(!current||!Number.isInteger(index)||index<0||index>=chunks(current).length)return;page=index;const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);window.scrollTo({top:Math.round(index/Math.max(1,chunks(current).length-1)*max),behavior:'smooth'})}
 function pageMove(n){if(!current)return;const amount=Math.max(180,innerHeight*.72)*Math.sign(n);window.scrollBy({top:amount,behavior:'smooth'})}
 function finishReading(){if(!current)return;const firstTime=!completed.includes(current.id);if(firstTime){completed.push(current.id);put('completed',completed)}readPercent[current.id]=100;put('readPercent',readPercent);$('readerFloatingProgressFill').style.width='100%';$('readerFloatingProgressText').textContent='100 %';$('readerFloatingProgress').setAttribute('aria-valuenow',100);renderLibrary();renderFavorites();$('finishStory').hidden=true;if(!adventDay(current)){$('recent').textContent=current.title+' · Fertig gelesen';updateRecentProgress(current,chunks(current).length-1);}}
-function toggleFavorite(id){if(!libraryStories.some(s=>s.id===id))return;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];put('favorites',favorites);renderLibrary();renderFavorites();if(current&&current.id===id)updateReaderFavorite()}
+function toggleFavorite(id){if(!libraryStories.some(s=>s.id===id))return;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];put('favorites',favorites);renderLibrary();renderFavorites();if(current&&current.id===id)updateReaderFavorite();
+ if(favorites.includes(id)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const btn=$('reader').classList.contains('active')?$('readerFavorite'):document.querySelector('.screen.active [data-key="'+CSS.escape(id)+'"] .card-heart');
+  if(btn&&btn.animate)btn.animate([{scale:'1'},{scale:'1.22'},{scale:'1'}],{duration:340});
+ }}
 function updateReaderFavorite(){let btn=$('readerFavorite');if(btn){btn.hidden=Boolean(adventDay(current));let saved=favorites.includes(current.id);btn.textContent=saved?'♥':'♡';btn.style.color=saved?'#ff5a71':'';btn.setAttribute('aria-label',saved?'Aus Favoriten entfernen':'Zu Favoriten hinzufügen')}}
 function favorite(){if(current)toggleFavorite(current.id)}
 
-function updateRecentProgress(s,p){const bar=$('recentProgressFill');if(!bar)return;bar.style.width=s?(Number.isFinite(Number(readPercent[s.id]))?Math.round(Number(readPercent[s.id])):Math.round((Math.min(Math.max(p,0),chunks(s).length-1)+1)/chunks(s).length*100))+'%':'0%'}
+function updateRecentProgress(s,p){
+ const img=$('recentArt'),panel=img.parentElement;
+ panel.classList.toggle('has-recent',!!s);
+ img.hidden=!s;
+ if(s&&img.dataset.key!==s.id){img.src=storyImage(s);img.dataset.key=s.id}
+ $('recentProgressFill').style.width=(s?percentFor(s):0)+'%';
+}
 function resume(){let id=get('last',null);if(id&&libraryStories.some(s=>s.id===id))openStory(id);else show('library')}
-function setFont(v){font=+v;put('font',font);document.documentElement.style.setProperty('--fontSize',font+'px');$('fontSlider').value=font}
-function setBrightness(v){brightness=+v;put('brightness',brightness);document.documentElement.style.setProperty('--readBrightness',brightness/100);$('brightness').value=brightness}
+function setFont(v){font=+v;put('font',font);document.documentElement.style.setProperty('--fontSize',font+'px');$('fontSlider').value=font;$('sizeValue').textContent=font+' px'}
+function setBrightness(v){brightness=+v;put('brightness',brightness);document.documentElement.style.setProperty('--readBrightness',brightness/100);$('brightness').value=brightness;$('lightValue').textContent=brightness+' %'}
 function changeFont(){setFont(font>=26?17:font+2)}
+// GuteN8: Einstellungen und persönliche Lesedaten
+function startedStory(s){
+ return !completed.includes(s.id)&&Object.prototype.hasOwnProperty.call(progress,s.id);
+}
+function percentFor(s){
+ if(completed.includes(s.id))return 100;
+ const saved=Number(readPercent[s.id]);
+ return Math.min(100,Math.max(0,Number.isFinite(saved)?saved:100*(Number(progress[s.id])||0)/Math.max(1,chunks(s).length-1)));
+}
+function showStats(){
+ const total=stories.length,done=stories.filter(s=>completed.includes(s.id)).length;
+ const started=stories.filter(startedStory).length;
+ const rows=[['Geschichten insgesamt',total],['Gelesen',done],['Angefangen',started],['Noch zu entdecken',total-done-started],['Favoriten',libraryStories.filter(s=>favorites.includes(s.id)).length]];
+ $('stats').innerHTML=rows.map(([label,count])=>'<div class="moon-info">'+label+'<b>'+count+'</b></div>').join('')+'<p>Inklusive Adventskalender</p>';
+}
+function applyPaper(paper,spacing){
+ const warm=paper==='sepia';
+ document.body.classList.toggle('warm-paper',warm);
+ $('sepia').setAttribute('aria-pressed',String(warm));
+ $('classic').setAttribute('aria-pressed',String(!warm));
+ $('spacing').value=spacing;
+ document.documentElement.style.setProperty('--reading-space',$('spacing').value);
+ $('spaceValue').textContent=Number($('spacing').value).toFixed(1).replace('.',',');
+ put('paper',warm?'sepia':'classic');
+ put('spacing',Number($('spacing').value));
+}
+function moonDialog(title,lines,action){
+ const d=$('moonDialog');
+ $('moonHeading').textContent=title;
+ $('moonBody').replaceChildren();
+ for(const line of lines){
+  const p=document.createElement('p');p.textContent=line;$('moonBody').appendChild(p);
+ }
+ $('cancelMoon').hidden=!action;
+ $('cancelMoon').onclick=()=>d.close();
+ $('okMoon').textContent=action?'Ersetzen':'Verstanden';
+ $('okMoon').onclick=()=>{d.close();if(action)action()};
+ d.showModal();
+}
+const updates=[
+ 'Auf der Startseite siehst du die zuletzt gelesene Geschichte mit Bild und Fortschritt.',
+ 'In der Bibliothek findest du die Vorlesedauer und den Filter „Angefangen“.',
+ 'Beim Vorlesen kannst du Sepia und den Zeilenabstand wählen. Tippe auf den Text, um die Leiste ein- oder auszublenden.',
+ 'In den Einstellungen findest du deine Lesestatistik und kannst deine Lesedaten sichern.'
+];
+const backupKeys=['favorites','completed','progress','readPercent','last','font','brightness','spacing','paper'];
+function exportReading(){
+ const data={favorites,completed,progress,readPercent,last:get('last',null),font,brightness,spacing:get('spacing',1.7),paper:get('paper','classic')};
+ return JSON.stringify({format:'GuteN8',schema:1,data});
+}
+function importReading(raw){
+ const file=JSON.parse(raw);
+ if(!file||file.format!=='GuteN8'||file.schema!==1||!file.data)throw Error();
+ const d=file.data, ids=new Set(stories.map(s=>s.id));
+ const known=id=>typeof id==='string'&&ids.has(id);
+ for(const key of ['favorites','completed']){
+  if(!Array.isArray(d[key])||!d[key].every(known))throw Error();
+  d[key]=[...new Set(d[key])];
+ }
+ if(d.last!==null&&!known(d.last))throw Error();
+ for(const key of ['progress','readPercent']){
+  const values=d[key];
+  if(!values||typeof values!=='object'||Array.isArray(values))throw Error();
+  for(const [id,n] of Object.entries(values)){
+   if(!known(id)||!Number.isFinite(n)||n<0||(key==='progress'?!Number.isSafeInteger(n):n>100))throw Error();
+  }
+ }
+ for(const [key,min,max] of [['font',16,30],['brightness',45,100],['spacing',1.3,2.2]]){
+  if(!Number.isFinite(d[key])||d[key]<min||d[key]>max)throw Error();
+ }
+ if(!['classic','sepia'].includes(d.paper))throw Error();
+ return d;
+}
+function replaceReading(data){
+ const old=backupKeys.map(k=>localStorage.getItem(k));
+ try{
+  for(const key of backupKeys)put(key,data[key]);
+ }catch(e){
+  backupKeys.forEach((key,i)=>old[i]===null?localStorage.removeItem(key):localStorage.setItem(key,old[i]));
+  $('fileStatus').textContent='Speichern fehlgeschlagen.';return;
+ }
+ favorites=data.favorites;completed=data.completed;progress=data.progress;readPercent=data.readPercent;
+ setFont(data.font);setBrightness(data.brightness);applyPaper(data.paper,data.spacing);
+ const last=libraryStories.find(s=>s.id===data.last);
+ $('recent').textContent=last?last.title+(completed.includes(last.id)?' · Fertig gelesen':' · '+Math.round(percentFor(last))+' % gelesen'):'Noch keine Geschichte gelesen';
+ updateRecentProgress(last,0);
+ showStats();renderFavorites();renderLibrary();
+ $('fileStatus').textContent='Sicherung wiederhergestellt.';
+}
+window.backupReply=(data,error)=>{
+ if(error){$('fileStatus').textContent=error;return}
+ if(!data){$('fileStatus').textContent='Sicherung gespeichert.';return}
+ try{
+  const validated=importReading(data);
+  moonDialog('Sicherung laden?',[
+   validated.favorites.length+' Favoriten · '+validated.completed.length+' gelesene Geschichten',
+   'Das ersetzt deine bisherigen Favoriten, Lesestände und Leseeinstellungen auf diesem Gerät.'
+  ],()=>replaceReading(validated));
+ }catch(e){$('fileStatus').textContent='Diese Datei ist keine passende GuteN8-Sicherung. Deine Daten bleiben erhalten.'}
+};
+function initMoon(){
+ applyPaper(get('paper','classic'),get('spacing',1.7));
+ $('spacing').oninput=e=>applyPaper(get('paper','classic'),e.target.value);
+ for(const mode of ['classic','sepia'])$(mode).onclick=()=>applyPaper(mode,$('spacing').value);
+ $('saveBook').onclick=()=>Android.exportBook(exportReading());
+ $('restoreBook').onclick=()=>Android.importBook();
+ $('history').onclick=()=>moonDialog('Update-Historie',['Version '+$('version').textContent,...updates,'Frühere Änderungen','Neue Abenteuer, Wintergeschichten und Adventskalender. Bilder lassen sich beim Vorlesen vergrößern.']);
+ const revision='leseabend-1';
+ if(get('seenMoon',null)!==revision){
+  moonDialog('✨ Neu in GuteN8',updates);
+  put('seenMoon',revision);
+ }
+ showStats();
+}
+let lastTop=0;
+function quietReader(quiet){
+ $('reader').classList.toggle('quiet',quiet);
+}
+window.addEventListener('scroll',()=>{
+ if(!$('reader').classList.contains('active')||restoringReaderScroll)return;
+ if(scrollY<55||scrollY<lastTop-5)quietReader(false);
+ else if(scrollY>lastTop+3)quietReader(true);
+ lastTop=scrollY;
+},{passive:true});
+$('readerText').addEventListener('click',()=>quietReader(!$('reader').classList.contains('quiet')));
+$('reader').querySelector('header').addEventListener('focusin',()=>quietReader(false));
+
 (window.Android?Promise.resolve().then(()=>JSON.parse(Android.stories())):fetch('stories.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()})).then(d=>{if(!Array.isArray(d)||!d.length)throw Error('Keine Geschichten');stories=d.concat(window.guten8AuthoredStories||[],window.guten8FiveMoreStories||[],window.guten8FiveWinterStories||[],window.guten8FiveAdventureStories||[],window.guten8AdventStories||[],window.guten8SeasonalStories||[],(window.guten8ExtraStories||[]).filter(s=>s.originalTextVerified===true&&s.originalImageVerified===true));
  libraryStories=stories.filter(story=>!adventDay(story));
  adventStories=stories.filter(adventDay).sort((a,b)=>adventDay(a)-adventDay(b));
  renderLibrary();
- let id=get('last',null);if(id){let s=libraryStories.find(x=>x.id===id);if(s){$('recent').textContent=s.title+(completed.includes(id)?' · Fertig gelesen':' · '+(Number.isFinite(Number(readPercent[id]))?Math.round(Number(readPercent[id])):Math.round(((progress[id]||0)+1)/chunks(s).length*100))+' % gelesen');updateRecentProgress(s,completed.includes(id)?chunks(s).length-1:(progress[id]||0))}}document.addEventListener('keydown',readerKeydown);window.addEventListener('scroll',refreshReaderScroll,{passive:true});$('readingPaper').addEventListener('touchstart',readerTouchStart,{passive:true});$('readingPaper').addEventListener('touchend',readerTouchEnd,{passive:true});$('readingPaper').addEventListener('touchcancel',readerTouchCancel,{passive:true});setFont(font);setBrightness(brightness);if(window.Android){$('version').textContent=Android.version()}}).catch(e=>{$('cards').textContent='Geschichten konnten nicht geladen werden.'});
+ let id=get('last',null);if(id){let s=libraryStories.find(x=>x.id===id);if(s){$('recent').textContent=s.title+(completed.includes(id)?' · Fertig gelesen':' · '+(Number.isFinite(Number(readPercent[id]))?Math.round(Number(readPercent[id])):Math.round(((progress[id]||0)+1)/chunks(s).length*100))+' % gelesen');updateRecentProgress(s,completed.includes(id)?chunks(s).length-1:(progress[id]||0))}}document.addEventListener('keydown',readerKeydown);window.addEventListener('scroll',refreshReaderScroll,{passive:true});$('readingPaper').addEventListener('touchstart',readerTouchStart,{passive:true});$('readingPaper').addEventListener('touchend',readerTouchEnd,{passive:true});$('readingPaper').addEventListener('touchcancel',readerTouchCancel,{passive:true});setFont(font);setBrightness(brightness);if(window.Android){$('version').textContent=Android.version()}initMoon()}).catch(e=>{$('cards').textContent='Geschichten konnten nicht geladen werden.'});
 
 function openStoryImage(){
  if(!current)return;

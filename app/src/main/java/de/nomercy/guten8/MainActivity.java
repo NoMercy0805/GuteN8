@@ -76,7 +76,64 @@ public class MainActivity extends Activity {
   web.addJavascriptInterface(new Bridge(),"Android");setContentView(root);if(Build.VERSION.SDK_INT>=35)root.requestApplyInsets();web.loadUrl("file:///android_asset/index.html");
  }
  private boolean handleUrl(String url){ if(url.startsWith("file:///android_asset/"))return false; if(url.startsWith("https://")){startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}return true; }
+ private static final int EXPORT_BOOK=701, IMPORT_BOOK=702;
+ private static final int LIMIT=2*1024*1024;
+ private String pendingBackup;
+ private void backupReply(String data,String error){
+  runOnUiThread(()->{
+   if(web!=null&&!isFinishing())web.evaluateJavascript("window.backupReply && window.backupReply("+JSONObject.quote(data)+","+JSONObject.quote(error)+")",null);
+  });
+ }
+ private void pickFile(boolean writing,String data){
+  runOnUiThread(()->{
+   if(isFinishing()||web==null)return;
+   try{
+    Intent picker=new Intent(writing?Intent.ACTION_CREATE_DOCUMENT:Intent.ACTION_OPEN_DOCUMENT);
+    picker.addCategory(Intent.CATEGORY_OPENABLE);
+    picker.setType(writing?"application/json":"*/*");
+    if(writing){
+     pendingBackup=data;
+     picker.putExtra(Intent.EXTRA_TITLE,"GuteN8-"+new java.text.SimpleDateFormat("yyyy-MM-dd",java.util.Locale.ROOT).format(new java.util.Date())+".json");
+    }
+    startActivityForResult(picker,writing?EXPORT_BOOK:IMPORT_BOOK);
+   }catch(Exception e){pendingBackup=null;backupReply("","Dateiauswahl nicht verfügbar.");}
+  });
+ }
+ @Override protected void onActivityResult(int request,int result,Intent data){
+  super.onActivityResult(request,result,data);
+  if(request!=EXPORT_BOOK&&request!=IMPORT_BOOK)return;
+  String saved=pendingBackup;
+  pendingBackup=null;
+  if(result!=RESULT_OK||data==null||data.getData()==null){backupReply("","Abgebrochen.");return;}
+  Uri uri=data.getData();
+  if(!"content".equals(uri.getScheme())){backupReply("","Bitte eine Datei auswählen.");return;}
+  new Thread(()->{
+   try{
+    if(request==EXPORT_BOOK){
+     if(saved==null)throw new java.io.IOException();
+     try(java.io.OutputStream out=getContentResolver().openOutputStream(uri,"wt")){
+      out.write(saved.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+     }
+     backupReply("","");
+    }else{
+     java.io.ByteArrayOutputStream bytes=new java.io.ByteArrayOutputStream();
+     try(InputStream in=getContentResolver().openInputStream(uri)){
+      byte[] buf=new byte[8192];
+      int n;
+      while((n=in.read(buf))!=-1){
+       if(bytes.size()+n>LIMIT)throw new java.io.IOException();
+       bytes.write(buf,0,n);
+      }
+     }
+     if(bytes.size()==0)throw new java.io.IOException();
+     backupReply(bytes.toString("UTF-8"),"");
+    }
+   }catch(Exception e){backupReply("","Datei konnte nicht verarbeitet werden. Bitte erneut versuchen.");}
+  },"GuteN8-Backup").start();
+ }
  public class Bridge {
+  @JavascriptInterface public void exportBook(String data){pickFile(true,data);}
+  @JavascriptInterface public void importBook(){pickFile(false,null);}
   @JavascriptInterface public String version(){return BuildConfig.VERSION_NAME;}
   @JavascriptInterface public String stories(){try(InputStream in=getAssets().open("stories.json")){byte[] data=new byte[in.available()];int off=0;while(off<data.length){int n=in.read(data,off,data.length-off);if(n<0)break;off+=n;}return new String(data,0,off,java.nio.charset.StandardCharsets.UTF_8);}catch(Exception e){return "[]";}}
    }

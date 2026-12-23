@@ -137,7 +137,7 @@ assert(html.includes('class="favorite-heart-icon"'),'Story heart must use a cons
 assert(polish.includes('.card-heart.is-favorite .favorite-heart-icon'),'Saved hearts should be filled');
 
 const libraryChips=html.slice(html.indexOf('id="chips"'),html.indexOf('id="adventCalendar"'));
-assert.deepEqual([...libraryChips.matchAll(/data-category="([^"]+)"/g)].map(match=>match[1]),['Alle','Gelesen','Ungelesen','Adventskalender'],'Advent calendar must follow the three read-state filters');
+assert.deepEqual([...libraryChips.matchAll(/data-category="([^"]+)"/g)].map(match=>match[1]),['Alle','Gelesen','Ungelesen','Angefangen','Adventskalender'],'Advent calendar must follow the four read-state filters');
 assert(!html.includes('id="unreadOnly"')&&html.includes('id="librarySort"'),'Remove duplicate unread checkbox while preserving sorting');
 assert(html.includes("(category==='Gelesen'&&completed.includes(s.id))")&&html.includes("(category==='Ungelesen'&&!completed.includes(s.id))"),'Read/unread chips must use explicit completion state');
 assert(html.includes('id="readerFloatingProgress"')&&html.includes('id="readerFloatingProgressFill"'),'Reader must show a persistent minimal progress indicator');
@@ -152,7 +152,7 @@ assert(html.includes("completed.includes(s.id)?'<span class=\"read-badge\""),'Co
 assert(html.includes("story-wrap '+(completed.includes(s.id)?'is-read':'')"),'Completed cards must have a distinct read-state class');
 const readBadgeCss=fs.readFileSync(root+'library-focus.css','utf8');
 assert(readBadgeCss.includes('.story-wrap .read-badge'),'Read badges must be styled for the library and favorites');
-assert(readBadgeCss.includes('background:#196b3f!important'),'Read badge must be visibly colored');
+assert(fs.readFileSync(root+'moon.css','utf8').includes('background:#ffdf82!important'),'Read badge must be visibly colored');
 
 
 // All reader illustration sources, including 16:9 files, must fill the same
