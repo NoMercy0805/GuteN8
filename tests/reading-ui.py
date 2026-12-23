@@ -21,12 +21,20 @@ addEventListener('load',()=>{
   expect(cta.offsetHeight>=40 && cta.getBoundingClientRect().bottom<= $('recent').getBoundingClientRect().top,'home layout');
   show('library');
   expect(document.querySelector('#cards .story-duration').offsetHeight>0,'duration');
+  function checkTitle(selector){
+    const title=document.querySelector(selector);
+    const style=getComputedStyle(title);
+    expect(style.backgroundImage==='none' && style.backgroundColor==='rgba(0, 0, 0, 0)','title background '+selector);
+    expect(getComputedStyle(title.closest('.story')).backgroundColor==='rgb(255, 249, 237)','cream card '+selector);
+  }
+  checkTitle('#cards .story b');
   openStory(id);
   expect($('readerText').textContent===story.text && $('readerArt').compareDocumentPosition($('readerText'))&4,'story order');
   expect(document.querySelector('.goodnight img').naturalWidth||document.querySelector('.goodnight img').src.includes('sleeping-friends'),'ending');
   $('readerText').click();
   expect($('reader').classList.contains('quiet'),'quiet');
   toggleFavorite(id);
+  checkTitle('#favoriteCards .story b');
   progress[id]=0;readPercent[id]=39;updateRecentProgress(story,0);
   show('library');
   document.querySelector('[data-category="Angefangen"]').click();
