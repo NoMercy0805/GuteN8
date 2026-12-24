@@ -19,6 +19,10 @@ addEventListener('load',()=>{
   expect($('home').clientWidth===innerWidth,'width');
   const cta=document.querySelector('.surprise-story');
   expect(cta.offsetHeight>=40 && cta.getBoundingClientRect().bottom<= $('recent').getBoundingClientRect().top,'home layout');
+  const cover=document.querySelector('.hero-reference'),art=cover.getBoundingClientRect();
+  const discover=document.querySelector('#home .primary').getBoundingClientRect();
+  expect(cover.currentSrc.endsWith('reference-home-hq.webp') && art.width>innerWidth*.8 && art.top>=-1 && Math.abs(art.bottom-discover.top)<2,'cover fit '+art.width+' '+art.top+' '+art.bottom+' '+discover.top);
+  expect(discover.bottom<=cta.getBoundingClientRect().top && document.querySelector('#home .recent-panel').getBoundingClientRect().bottom<=document.querySelector('.nav').getBoundingClientRect().top,'home controls');
   show('library');
   expect(document.querySelector('#cards .story-duration').offsetHeight>0,'duration');
   function checkTitle(selector){
@@ -53,7 +57,7 @@ addEventListener('load',()=>{
   expect(favorites.includes(id)&&readPercent[id]===39,'restore');
   expect($('settings').scrollWidth<=innerWidth+1,'settings width');
   show('home');
-  expect($('recentArt').offsetWidth>0 && $('recentProgressFill').style.width==='39%','resume');
+  expect($('recentPercent').textContent==='39 %' && $('recentArt').offsetWidth>0 && $('recentProgressFill').style.width==='39%','resume');
   document.title='PASS';
  }catch(e){document.title='FAIL '+e.message}
 });
@@ -61,7 +65,7 @@ addEventListener('load',()=>{
 with tempfile.TemporaryDirectory() as tmp:
     path=Path(tmp)/'demo.html'
     path.write_text(page.replace('<head>','<head><base href="'+root.as_uri()+'/">'+bridge,1).replace('</body>',fixture+'</body>'))
-    for width,height in [(320,640),(412,840)]:
+    for width,height in [(320,640),(360,740),(412,840)]:
         view=Path(tmp)/'view.html'
         view.write_text(f'<title>Loading</title><iframe src="demo.html" width="{width}" height="{height}"></iframe><script>window.onload=()=>document.title=document.querySelector("iframe").contentDocument.title</script>')
         proc=subprocess.run(['google-chrome','--headless','--disable-gpu','--allow-file-access-from-files','--disable-background-networking','--user-data-dir='+tmp+'/profile'+str(width),'--dump-dom',view.as_uri()],capture_output=True,text=True,timeout=60,check=True)

@@ -5,13 +5,7 @@
 #home .sparks::after{content:"✧";position:absolute;top:-7vh;left:62vw;font-size:22px;animation:twinkle 2.4s ease-in-out infinite alternate-reverse}
 @keyframes breathe{from{opacity:.23}to{opacity:.9}}
 @keyframes twinkle{from{opacity:.3}to{opacity:1}}
-body #home .hero .surprise-story{display:block!important;position:relative!important;inset:auto!important;flex:0 0 42px!important;z-index:5;min-height:42px;width:calc(100% - 44px)!important;max-width:410px;border-radius:22px!important;background:linear-gradient(#fff0b5,#f9c465)!important;border:1px solid #fff4c4!important;box-shadow:0 3px 7px #07193770;color:#483012!important;font:750 15px system-ui!important;margin:0 auto 10px!important;padding:0 4px!important;transform:none!important}
-#home .recent-panel.has-recent{padding:7px 25px 12px 78px!important}
-#home #recentArt{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:59px;height:53px;object-fit:cover;border-radius:13px}
-#home .has-recent .recent-heading{font-size:14px!important;gap:4px!important}
-#home .has-recent .recent-heading svg{display:none!important}
-#home .has-recent .recent-progress-track{display:block!important;position:absolute;bottom:7px;left:78px;right:28px;width:auto!important;margin:0!important;height:4px;border-radius:8px;overflow:hidden;background:#e6ded2}
-#home #recentProgressFill,.story-progress i{height:100%;display:block;background:linear-gradient(90deg,#c9891e,#ffd363);border-radius:8px}
+.story-progress i{height:100%;display:block;background:linear-gradient(90deg,#c9891e,#ffd363);border-radius:8px}
 :is(#library,#favorites) .cards .story-wrap{min-width:0;align-self:stretch}
 :is(#library,#favorites) .cards .story-wrap button.story{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;height:100%!important;padding-bottom:10px!important;overflow:hidden!important;background:#fff9ed!important}
 :is(#library,#favorites) .cards .story-wrap button.story .cover{width:100%!important;flex:none!important;aspect-ratio:3/2!important;height:auto!important;overflow:hidden!important;position:relative!important;border-radius:16px!important;margin:0!important}
@@ -61,5 +55,3 @@ body.warm-paper #reader #readingPaper :is(#readerText,#readerTitle),body.warm-pa
 #settings #fileStatus:empty{display:none}
 #reader.active .reader-header:focus-within{pointer-events:auto}
 #reader .goodnight img{filter:brightness(var(--readBrightness,1))}
-#home .recent-panel.has-recent #recent{margin-top:3px!important}
-#home .recent-panel.has-recent .recent-heading{margin:0!important}
