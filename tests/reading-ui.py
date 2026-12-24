@@ -29,9 +29,20 @@ addEventListener('load',()=>{
     const title=document.querySelector(selector);
     const style=getComputedStyle(title);
     expect(style.backgroundImage==='none' && style.backgroundColor==='rgba(0, 0, 0, 0)','title background '+selector);
-    expect(getComputedStyle(title.closest('.story')).backgroundColor==='rgb(255, 249, 237)','cream card '+selector);
+    expect(getComputedStyle(title.closest('.story')).backgroundColor===(selector.startsWith('#cards')?'rgb(32, 54, 90)':'rgb(255, 249, 237)'),'card palette '+selector);
   }
   checkTitle('#cards .story b');
+  const filters=Array.from($('chips').querySelectorAll('button'));
+  expect(filters.length===5 && $('chips').scrollWidth<=$('chips').clientWidth+1,'filter overflow');
+  for(const f of filters){
+    const box=f.getBoundingClientRect();
+    expect(box.left>=0 && box.right<=innerWidth+1 && box.height>=44 && f.scrollWidth<=f.clientWidth+1,'filter bounds '+f.dataset.category);
+    f.click();
+    expect(f.getAttribute('aria-pressed')==='true' && $('chips').querySelectorAll('.selected').length===1,'filter selection');
+  }
+  expect(!$('adventCalendar').hidden && filters[4].getBoundingClientRect().top>=filters[3].getBoundingClientRect().bottom,'calendar row');
+  filters[0].click();
+  expect(!$('cards').hidden && $('adventCalendar').hidden,'restore cards');
   openStory(id);
   expect($('readerText').textContent===story.text && $('readerArt').compareDocumentPosition($('readerText'))&4,'story order');
   expect(document.querySelector('.goodnight img').naturalWidth||document.querySelector('.goodnight img').src.includes('sleeping-friends'),'ending');
@@ -65,7 +76,7 @@ addEventListener('load',()=>{
 with tempfile.TemporaryDirectory() as tmp:
     path=Path(tmp)/'demo.html'
     path.write_text(page.replace('<head>','<head><base href="'+root.as_uri()+'/">'+bridge,1).replace('</body>',fixture+'</body>'))
-    for width,height in [(320,640),(360,740),(412,840)]:
+    for width,height in [(320,640),(360,740),(380,780),(412,840)]:
         view=Path(tmp)/'view.html'
         view.write_text(f'<title>Loading</title><iframe src="demo.html" width="{width}" height="{height}"></iframe><script>window.onload=()=>document.title=document.querySelector("iframe").contentDocument.title</script>')
         proc=subprocess.run(['google-chrome','--headless','--disable-gpu','--allow-file-access-from-files','--disable-background-networking','--user-data-dir='+tmp+'/profile'+str(width),'--dump-dom',view.as_uri()],capture_output=True,text=True,timeout=60,check=True)

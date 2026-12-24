@@ -17,8 +17,12 @@
 :is(#library,#favorites) .cards .story-wrap.in-progress .story .story-progress{visibility:visible}
 :is(#library,#favorites) .cards .story-wrap.is-read .read-badge{background:#ffdf82!important;color:#482e04!important;border-color:#fff1b2!important;padding:5px!important;left:6px!important;top:6px!important;font-size:10px!important}
 :is(#library,#favorites) .cards .story-wrap.is-read .read-badge span{color:#482e04!important}
-#library #chips{display:flex!important;overflow-x:auto!important;flex-wrap:nowrap!important}
-#library #chips button{flex:none!important}
+/* Match the recent story panel, with one uninterrupted title background. */
+#library #cards .story-wrap button.story{background:#20365a!important}
+#library #cards .story-wrap button.story b{color:#fff9ed!important;background:transparent!important}
+#library #cards .story-wrap .story .story-duration{color:#c3d3ee!important}
+#library #cards .story-wrap .story .story-progress{background:#425879!important}
+#library #cards .story-progress i{background:#ffd16f!important}
 #reader.active{animation:arrival .28s ease-out}
 @keyframes arrival{from{opacity:.55}to{opacity:1}}
 #reader.active .reader-header{position:sticky!important;top:0!important;z-index:60!important;transition:opacity .2s,transform .23s}
